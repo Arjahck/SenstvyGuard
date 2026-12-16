@@ -1,0 +1,74 @@
+/*
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, you can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * Copyright Oxide Computer Company
+ *
+ * Modified for SenstvyGuard: an excerpt of app/ui/styles/index.css (the
+ * content gutter utilities, layout variables, selection colours) and
+ * app/ui/styles/vars.css (z-index scale). Imported from src/styles.css.
+ */
+
+::selection {
+  @apply bg-accent-inverse/30;
+}
+
+@custom-variant disabled {
+  &.visually-disabled,
+  &:disabled {
+    @slot;
+  }
+}
+
+@property --content-gutter {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+.ox-content-pane {
+  container-type: inline-size;
+  & > * {
+    --content-gutter: max(var(--content-gutter-min), (100cqw - var(--content-max-width)) / 2);
+  }
+}
+
+@utility gutter {
+  width: calc(100% - var(--content-gutter) * 2);
+  margin-left: var(--content-gutter);
+  margin-right: var(--content-gutter);
+}
+
+@utility inline-code {
+  font-size: 0.825em;
+  letter-spacing: 0;
+  vertical-align: 1px;
+  margin: 0 1px;
+  padding: 0 0.125rem;
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  border-radius: var(--radius-md);
+}
+
+@layer utilities {
+  :root {
+    --content-gutter-min: 2.5rem;
+    --content-gutter: var(--content-gutter-min);
+    --content-max-width: 100rem;
+    --top-bar-height: 54px;
+    --sidebar-width: 14.25rem;
+    --preview-banner-height: 0px;
+    @media (max-width: 999px) {
+      --content-gutter-min: 1.5rem;
+    }
+    --z-toast: 50;
+    --z-modal: 40;
+    --z-modal-overlay: 35;
+    --z-side-modal: 30;
+    --z-side-modal-overlay: 25;
+    --z-top-bar: 15;
+    --z-sticky: 12;
+    --z-content: 0;
+  }
+}

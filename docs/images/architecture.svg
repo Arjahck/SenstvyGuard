@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" role="img" aria-label="SenstvyGuard architecture. A client sends its request to the LiteLLM gateway. The SenstvyGuard plugin in the gateway sends it to the decision service, which normalizes it and runs four layers: L1 rules, L2 encoder, L3 decoder and L4 policy, with sessions, events and the versioned register and policy. The admin UI edits the register and policy. The gateway then forwards the request to an external LLM, reroutes it to the safe destination, or blocks it with HTTP 403.">
+  <!-- Colors from the Oxide design system (dark theme), as in the SenstvyGuard admin UI -->
+  <defs>
+    <marker id="aGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#818284"/></marker>
+    <marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00D892"/></marker>
+    <marker id="aYellow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FEBB55"/></marker>
+    <marker id="aRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF6785"/></marker>
+  </defs>
+
+  <rect width="980" height="470" fill="#0B0E12"/>
+
+  <g font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10" letter-spacing="0.6">
+    <!-- client -->
+    <rect x="20" y="70" width="160" height="70" rx="6" fill="#131519" stroke="#303235"/>
+    <text x="34" y="92" fill="#818284">CLIENT</text>
+
+    <!-- gateway -->
+    <rect x="230" y="50" width="200" height="96" rx="6" fill="#131519" stroke="#303235"/>
+    <text x="244" y="72" fill="#818284">GATEWAY</text>
+
+    <!-- decision service -->
+    <rect x="500" y="20" width="460" height="290" rx="8" fill="#131519" stroke="#303235"/>
+    <text x="516" y="44" fill="#00D892">SENSTVYGUARD DECISION SERVICE</text>
+
+    <rect x="516" y="58" width="428" height="30" rx="4" fill="#181A1D" stroke="#303235"/>
+    <text x="528" y="77" fill="#818284">NORMALIZE</text>
+
+    <g fill="#002923" stroke="#005441">
+      <rect x="516" y="106" width="98" height="80" rx="4"/>
+      <rect x="626" y="106" width="98" height="80" rx="4"/>
+      <rect x="736" y="106" width="98" height="80" rx="4"/>
+      <rect x="846" y="106" width="98" height="80" rx="4"/>
+    </g>
+    <g fill="#00D892">
+      <text x="528" y="126">L1 RULES</text>
+      <text x="638" y="126">L2 ENCODER</text>
+      <text x="748" y="126">L3 DECODER</text>
+      <text x="858" y="126">L4 POLICY</text>
+    </g>
+
+    <g fill="#181A1D" stroke="#303235">
+      <rect x="516" y="204" width="136" height="72" rx="4"/>
+      <rect x="662" y="204" width="136" height="72" rx="4"/>
+      <rect x="808" y="204" width="136" height="72" rx="4"/>
+    </g>
+    <g fill="#818284">
+      <text x="528" y="224">SESSIONS</text>
+      <text x="674" y="224">EVENTS</text>
+      <text x="820" y="224">REGISTER · POLICY</text>
+    </g>
+
+    <!-- admin UI -->
+    <rect x="850" y="360" width="110" height="74" rx="6" fill="#131519" stroke="#303235"/>
+    <text x="862" y="381" fill="#818284">ADMIN UI</text>
+
+    <!-- destinations -->
+    <rect x="20" y="360" width="140" height="74" rx="6" fill="#002923" stroke="#005441"/>
+    <text x="32" y="381" fill="#00D892">EXTERNAL LLM</text>
+    <rect x="180" y="360" width="150" height="74" rx="6" fill="#271F00" stroke="#553E00"/>
+    <text x="192" y="381" fill="#FEBB55">SAFE DESTINATION</text>
+    <rect x="350" y="360" width="120" height="74" rx="6" fill="#38110B" stroke="#6E2725"/>
+    <text x="362" y="381" fill="#FF6785">BLOCKED</text>
+
+    <!-- arrow labels -->
+    <g fill="#818284" font-size="9">
+      <text x="444" y="84">request</text>
+      <text x="444" y="144">decision</text>
+      <text x="98" y="335" fill="#00D892">allow · warn</text>
+      <text x="263" y="335" fill="#FEBB55">route_safe</text>
+      <text x="418" y="335" fill="#FF6785">block</text>
+    </g>
+  </g>
+
+  <g font-family="Inter, -apple-system, Helvetica, Arial, sans-serif">
+    <text x="34" y="112" font-size="13" fill="#DEDEDE">Chat UI, IDE,</text>
+    <text x="34" y="128" font-size="13" fill="#DEDEDE">app or agent</text>
+
+    <text x="244" y="96" font-size="15" fill="#DEDEDE">LiteLLM</text>
+    <text x="244" y="116" font-size="12" fill="#A3A4A5">+ SenstvyGuard plugin</text>
+    <text x="244" y="134" font-size="12" fill="#A3A4A5">pre- and post-call hooks</text>
+
+    <text x="616" y="77" font-size="12" fill="#A3A4A5">OpenAI · Anthropic · Responses → training format</text>
+
+    <g font-size="11" fill="#DEDEDE">
+      <text x="528" y="148">aliases</text><text x="528" y="164">credentials</text>
+      <text x="638" y="148">mmBERT</text><text x="638" y="164">clears harmless</text>
+      <text x="748" y="148">judges against</text><text x="748" y="164">the register</text>
+      <text x="858" y="148">allow · warn</text><text x="858" y="164">route · block</text>
+    </g>
+    <g font-size="12" fill="#A3A4A5">
+      <text x="528" y="246">strictest action</text><text x="528" y="262">per conversation</text>
+      <text x="674" y="246">trace, no text</text><text x="674" y="262">evidence opt-in</text>
+      <text x="820" y="246">versioned</text><text x="820" y="262">documents</text>
+    </g>
+
+    <text x="862" y="403" font-size="12" fill="#DEDEDE">register, policy</text>
+    <text x="862" y="421" font-size="12" fill="#DEDEDE">decisions</text>
+
+    <text x="32" y="403" font-size="13" fill="#DEDEDE">requested</text>
+    <text x="32" y="421" font-size="13" fill="#DEDEDE">provider</text>
+    <text x="192" y="403" font-size="13" fill="#DEDEDE">approved model</text>
+    <text x="192" y="421" font-size="12" fill="#A3A4A5">e.g. Mistral</text>
+    <text x="362" y="403" font-size="13" fill="#DEDEDE">HTTP 403</text>
+    <text x="362" y="421" font-size="12" fill="#A3A4A5">generic message</text>
+  </g>
+
+  <!-- arrows -->
+  <g fill="none" stroke-width="1.5">
+    <path d="M180,105 H228" stroke="#818284" marker-end="url(#aGrey)"/>
+    <path d="M430,90 H498" stroke="#818284" marker-end="url(#aGrey)"/>
+    <path d="M500,126 H432" stroke="#818284" marker-end="url(#aGrey)"/>
+    <path d="M614,146 H624" stroke="#00D892" marker-end="url(#aGreen)"/>
+    <path d="M724,146 H734" stroke="#00D892" marker-end="url(#aGreen)"/>
+    <path d="M834,146 H844" stroke="#00D892" marker-end="url(#aGreen)"/>
+    <path d="M730,88 V104" stroke="#818284" marker-end="url(#aGrey)"/>
+    <path d="M900,276 V358" stroke="#818284" marker-start="url(#aGrey)"/>
+    <path d="M330,146 V300" stroke="#818284"/>
+    <path d="M90,300 H410" stroke="#818284"/>
+    <path d="M90,300 V358" stroke="#00D892" marker-end="url(#aGreen)"/>
+    <path d="M255,300 V358" stroke="#FEBB55" marker-end="url(#aYellow)"/>
+    <path d="M410,300 V358" stroke="#FF6785" marker-end="url(#aRed)"/>
+  </g>
+</svg>

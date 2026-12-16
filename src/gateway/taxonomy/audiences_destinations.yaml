@@ -1,0 +1,4 @@
+version: taxonomy_v1
+allowed_audiences: [board, executive_team, corporate_development, legal, finance, controlling, hr, works_council, rnd, engineering, production, quality, purchasing, sales, key_account_team, it_security, ot_engineering, project_team, all_employees]
+allowed_destinations: [internal_only, internal_model, approved_vendor_llm, any_llm]
+owner_roles: [ceo, cfo, coo, cto, head_corporate_development, head_legal, head_hr, head_rnd, head_engineering, plant_manager, head_quality, head_purchasing, head_sales, head_it, head_ot, project_lead]

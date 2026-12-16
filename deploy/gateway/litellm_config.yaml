@@ -1,0 +1,35 @@
+# LiteLLM proxy with the SenstvyGuard guardrail. Image pinned by digest in docker-compose.yml.
+#
+# Model names are what clients ask for. The policy (admin UI) maps each name to a destination class:
+#   gpt-ext  -> any_llm (default class)          an external provider
+#   sg-safe  -> approved_vendor_llm              the safe destination ("route internal"), Mistral
+# The mock_response lines make the demo run without provider keys; remove them to call the real providers.
+model_list:
+  - model_name: gpt-ext
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: os.environ/OPENAI_API_KEY
+      mock_response: "[external model gpt-ext, mock answer]"
+  - model_name: sg-safe
+    litellm_params:
+      model: mistral/mistral-small-latest
+      api_key: os.environ/MISTRAL_API_KEY
+      mock_response: "[safe destination sg-safe (Mistral), mock answer]"
+
+guardrails:
+  - guardrail_name: senstvyguard
+    litellm_params:
+      guardrail: senstvyguard_guardrail.SenstvyGuard   # file next to this config in the container
+      mode: [pre_call, post_call]
+      default_on: true          # without it, clients would opt in per request
+      decision_url: os.environ/SG_DECIDE_URL
+      decision_key: os.environ/SG_DECIDE_KEY
+
+litellm_settings:
+  turn_off_message_logging: true   # no prompt text in LiteLLM logs or callbacks
+  telemetry: false
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+  store_model_in_db: false

@@ -1,0 +1,23 @@
+# Example agent registry (fictional). An LLM client authenticates as an agent through its LiteLLM virtual key
+# (key metadata `sg_agent_id`). When a call of an agent is flagged, the agent's `on_flag` applies: `block` for an
+# agent with a side-effect tool (send_*, create_*, update_*, ...), `route_safe` for the others. Edit it on the admin
+# UI's Agents page.
+#
+#   uv run src/gateway/cli.py import-agents examples/agents.yaml
+agents:
+  - id: A1
+    name: Order desk assistant
+    type: customer_service
+    owner_department: sales
+    purpose: Answers questions about open orders and delivery dates.
+    tools:
+      - name: get_order
+      - name: get_weather
+  - id: A2
+    name: Purchasing mail agent
+    type: procurement
+    owner_department: purchasing
+    purpose: Drafts and sends supplier e-mails about price changes.
+    tools:
+      - name: search_suppliers
+      - name: send_email

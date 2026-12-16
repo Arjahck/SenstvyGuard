@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+.env
+.env.*
+!deploy/gateway/.env.example
+.claude/settings.local.json
+
+# Service state (SQLite, downloaded models) and the admin UI build
+/var/
+/ui/node_modules/
+/ui/dist/

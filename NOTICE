@@ -1,0 +1,12 @@
+SenstvyGuard
+Copyright 2026 Arthur Rapp
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The admin UI (ui/) includes files from the Oxide web console (https://github.com/oxidecomputer/console),
+Copyright Oxide Computer Company, under the Mozilla Public License 2.0. They are in ui/src/vendor/oxide/; see
+ui/THIRD_PARTY_NOTICES.md for the list and the other bundled packages.
+
+The models this service runs are published separately at https://huggingface.co/ArthurRapp/SenstvyGuard: fine-tunes
+of Qwen3.5-4B and Qwen3.5-2B (Apache-2.0, Alibaba Cloud / Qwen team) and of mmBERT-base (MIT, Johns Hopkins
+University CLSP).

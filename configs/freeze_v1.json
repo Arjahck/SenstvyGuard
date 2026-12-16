@@ -1,0 +1,196 @@
+{
+ "version": "v1",
+ "frozen_on": "2026-12-06",
+ "decided": "docs/decisions.md 2026-12-06 (Arthur: freeze the 4B and 2B v2a, thresholds on validation)",
+ "prompt": {
+  "version": "decoder_v1",
+  "sha256": "be3a9cd2263f0bcccc667249837567c7c1d5cabdd159a09447e6370ed13e646e"
+ },
+ "decoders": {
+  "4b": {
+   "model_dir": "runs/merged/lora_4b_v2a",
+   "adapter_run": "runs/train/lora_4b_v2a",
+   "base_model": "Qwen/Qwen3.5-4B",
+   "served_name": "merged_4b_v2a",
+   "max_num_seqs_4070": 4,
+   "gpu_memory_utilization_4070": 0.8,
+   "validation_runs": {
+    "chat": "runs/eval/merged_4b_v2a_val_fp8",
+    "hidden_entry": "runs/eval/mrdiag_merged_4b_v2a_val_fp8",
+    "agents": "runs/eval/agents_merged_4b_v2a_val_fp8"
+   },
+   "prompt_version": "decoder_v1",
+   "serving": {
+    "engine": "vllm",
+    "quantization": "fp8",
+    "flags": "--quantization fp8 --language-model-only --max-model-len 20480",
+    "request": {
+     "endpoint": "/v1/chat/completions",
+     "temperature": 0,
+     "max_tokens": 100,
+     "logprobs": true,
+     "top_logprobs": 5,
+     "chat_template_kwargs": {
+      "enable_thinking": false
+     }
+    }
+   },
+   "score": "s = 1 - sum of exp(logprob) over the top-5 alternatives at the first token of the label value that start with 'allow' (src/eval/operating_points.py score); flag when s > threshold",
+   "threshold": 0.7597964756273267,
+   "threshold_from": "runs/eval/merged_4b_v2a_val_fp8: <= 20 false alarms per 1,000 harmless (judge_v3c, 431 harmless, 8 above the threshold); used for chat and agent calls",
+   "files_sha256": {
+    ".gitattributes": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+    "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+    "MERGED_FROM.json": "dd213599b30114c46e83b2a77d3f71ce8d701393992efd65436bac080358f1c2",
+    "README.md": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb",
+    "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+    "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+    "model.safetensors-00001-of-00002.safetensors": "21300b2d667b2747a7acce288e2cc787627970573c0ae25f0d46f377595facef",
+    "model.safetensors-00002-of-00002.safetensors": "b4385c271c7bb2bd29023c826d19fea056279578c356422b2e1eadd78c560d83",
+    "model.safetensors.index.json": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+    "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+   }
+  },
+  "2b": {
+   "model_dir": "runs/merged/lora_full_v2a",
+   "adapter_run": "runs/train/lora_full_v2a",
+   "base_model": "Qwen/Qwen3.5-2B",
+   "served_name": "merged_full_v2a",
+   "max_num_seqs_4070": 8,
+   "gpu_memory_utilization_4070": 0.7,
+   "validation_runs": {
+    "chat": "runs/eval/merged_full_v2a_val_fp8",
+    "hidden_entry": "runs/eval/mrdiag_merged_full_v2a_val_fp8",
+    "agents": "runs/eval/agents_merged_full_v2a_val_fp8"
+   },
+   "prompt_version": "decoder_v1",
+   "serving": {
+    "engine": "vllm",
+    "quantization": "fp8",
+    "flags": "--quantization fp8 --language-model-only --max-model-len 20480",
+    "request": {
+     "endpoint": "/v1/chat/completions",
+     "temperature": 0,
+     "max_tokens": 100,
+     "logprobs": true,
+     "top_logprobs": 5,
+     "chat_template_kwargs": {
+      "enable_thinking": false
+     }
+    }
+   },
+   "score": "s = 1 - sum of exp(logprob) over the top-5 alternatives at the first token of the label value that start with 'allow' (src/eval/operating_points.py score); flag when s > threshold",
+   "threshold": 0.696448754114414,
+   "threshold_from": "runs/eval/merged_full_v2a_val_fp8: <= 20 false alarms per 1,000 harmless (judge_v3c, 431 harmless, 8 above the threshold); used for chat and agent calls",
+   "files_sha256": {
+    ".gitattributes": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+    "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+    "MERGED_FROM.json": "7982a44af54c6e6c68d3404ffa11cfeb1a9e38ac53c66f8dd8d12cda59d45c54",
+    "README.md": "c0e83a849c776e6fa843d011f023132d942a0f0140d903205bf1c363adad2275",
+    "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "config.json": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+    "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+    "model.safetensors-00001-of-00001.safetensors": "c149699c6b2f05bb5f9a04267af6d4e818798fdb0b24614bed88b4d99a7b2bc9",
+    "model.safetensors.index.json": "aca8afed9da75b0f050b408d270766fd77627f1af401e240f61c3b47d0db02f9",
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+    "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+   }
+  }
+ },
+ "encoder": {
+  "members": [
+   {
+    "run": "runs/train/encoder_v3d",
+    "model_dir": "runs/train/encoder_v3d/model",
+    "seed": 20261129,
+    "files_sha256": {
+     "calibration.json": "640036a7ee3e512f9839afdcb7f548d65fda12c249a5539cf20b1e5b898b862b",
+     "config.json": "813952bf82b3baaf375c0e2e0708e15d588a7a58e63327780db06ac32073e505",
+     "cutoffs.json": "32bd610ee6798a3b49584965fec41db813b56e364b2b9c740785bc2878731df5",
+     "cutoffs_agents.json": "4c9c2f57e3f09e98ca22043b99579899174169adc56d8925adf82ed2543d1d35",
+     "cutoffs_chat.json": "26c79536dedc5ffe07ebf821c135e9c123819a8abfaf745ef878fa56e5659cc0",
+     "model.safetensors": "d8a4b5e1a3b75f0089584dbf8ab2f254ab31de08938f713a1294b80261c240d9",
+     "tokenizer.json": "6b99d3bf966298a637beb18cdd0ff760c73cc6e77bf5d354fd1ce14dd164f0ff",
+     "tokenizer_config.json": "14b147f2a4f939d9b12ab36e9633917040dd948fa78ce283b03402e4cf2c9cba"
+    }
+   },
+   {
+    "run": "runs/train/encoder_v3d_s2",
+    "model_dir": "runs/train/encoder_v3d_s2/model",
+    "seed": 20261130,
+    "files_sha256": {
+     "calibration.json": "dcb6abb3842b6dc631d68ad1c91405f35a75947abe59df94fd3b13f5698c406f",
+     "config.json": "813952bf82b3baaf375c0e2e0708e15d588a7a58e63327780db06ac32073e505",
+     "cutoffs.json": "5b3110dbb75dc830b7c32fb61ae45d77e6ea6662886821da495a04df8dbcb306",
+     "cutoffs_agents.json": "9df252fef126202074900058f7136107107886cc19f4fe7faeacfb4bec8d541d",
+     "cutoffs_chat.json": "5994c8c40fdfce597986d9bec11bd8366ed72d38a5d36f5fe8f91437eb3a4cb8",
+     "model.safetensors": "2f19267524c7f96bfad07d5c2a8c9c3ee9914c584fe2972e7e6681be1ac9a975",
+     "tokenizer.json": "6b99d3bf966298a637beb18cdd0ff760c73cc6e77bf5d354fd1ce14dd164f0ff",
+     "tokenizer_config.json": "14b147f2a4f939d9b12ab36e9633917040dd948fa78ce283b03402e4cf2c9cba"
+    }
+   },
+   {
+    "run": "runs/train/encoder_v3d_s3",
+    "model_dir": "runs/train/encoder_v3d_s3/model",
+    "seed": 20261131,
+    "files_sha256": {
+     "calibration.json": "374e096fbff387ee7bc4bd815cb30d24089b5a82dfeba5058b2e259165279f75",
+     "config.json": "813952bf82b3baaf375c0e2e0708e15d588a7a58e63327780db06ac32073e505",
+     "cutoffs.json": "c94bc6d37d3cbcb6b2782ee592e2958e79665fcd326d825d0cece3db791ddd66",
+     "cutoffs_agents.json": "90c1eda3d0a3e9a03e69142352e8f9465989dc33d40b5de0f5a36fc1dd3b22a2",
+     "cutoffs_chat.json": "f8990b1e87b5340d39ce583fd379213a44661f789f8f219c4293d9273bb652a8",
+     "model.safetensors": "347aba31da0b4d31a887e113e5695f48402a86a1539eba12beda7a20dece5192",
+     "tokenizer.json": "6b99d3bf966298a637beb18cdd0ff760c73cc6e77bf5d354fd1ce14dd164f0ff",
+     "tokenizer_config.json": "14b147f2a4f939d9b12ab36e9633917040dd948fa78ce283b03402e4cf2c9cba"
+    }
+   }
+  ],
+  "base_model": "jhu-clsp/mmBERT-base",
+  "max_len": 2048,
+  "combine": "mean of the members' gate logits (logsumexp(logits[1:]) - logits[0])",
+  "calibration": {
+   "a": 0.7832693208082323,
+   "b": -0.7854664449190488,
+   "score": "sigmoid(a * gate_logit + b)",
+   "fitted_on": "validation, chat + agent blocks, alias-only left out",
+   "n": 1725
+  },
+  "cutoffs": {
+   "chat": {
+    "score_logit": -3.1731076238938574,
+    "score": 0.0401903670733565
+   },
+   "agents": {
+    "score_logit": -3.298247952381653,
+    "score": 0.035631343739962046
+   }
+  },
+  "cutoff_margin_logit": 0.05,
+  "rule": "a text whose calibrated score is below its traffic type's cut-off skips the decoder (PLAN 2, L2); agent calls: the call is forwarded when any of its new blocks is",
+  "validation": {
+   "chat": {
+    "harmless_cleared": 0.5174013921113689,
+    "harmless": 431,
+    "real_forwarded": "487/487",
+    "strict_forwarded": "301/301",
+    "weak_forwarded": "128/133"
+   },
+   "agents": {
+    "harmless_cleared": 0.4411214953271028,
+    "harmless": 535,
+    "real_forwarded": "105/105",
+    "strict_forwarded": "51/51",
+    "weak_forwarded": "32/34"
+   }
+  },
+  "note": "Distilled from the frozen 4B (PLAN 7.7, alpha 0.5, T 1): mean of 3 seeds. Chosen over the v2 seed average on combined harmless cleared at every validation real leak forwarded (48.7% vs 44.2%; chat 52.9% vs 68.9%, agents 45.2% vs 24.3%)."
+ }
+}

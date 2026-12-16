@@ -1,0 +1,50 @@
+/* Look and feel from the Oxide web console (MPL-2.0): the @oxide/design-system package for tokens, typography and
+   buttons, plus the vendored files in ./vendor/oxide (see THIRD_PARTY_NOTICES.md). Fonts: Inter and IBM Plex Mono
+   (SIL OFL) instead of Oxide's commercial typefaces. */
+@layer base, components, utilities;
+
+@import 'tailwindcss' source('.');
+@import '@oxide/design-system/styles/tailwind.css';
+@import '@oxide/design-system/styles/main.css';
+@import '@oxide/design-system/styles/dark.css';
+@import '@oxide/design-system/styles/light.css';
+@import '@oxide/design-system/styles/preflight.css' layer(base);
+@import '@oxide/design-system/components/button.css' layer(components);
+@import '@oxide/design-system/components/spinner.css' layer(components);
+@import '@fontsource/inter/400.css' layer(base);
+@import '@fontsource/inter/500.css' layer(base);
+@import '@fontsource/ibm-plex-mono/400.css' layer(base);
+@import '@fontsource/ibm-plex-mono/500.css' layer(base);
+@import './vendor/oxide/base.css';
+@import './vendor/oxide/side-modal.css' layer(components);
+@import './vendor/oxide/table.css';
+@source '../node_modules/@oxide/design-system/dist';
+
+@theme inline {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+[data-theme='dark'] { color-scheme: dark; }
+[data-theme='light'] { color-scheme: light; }
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-default text-default; }
+}
+
+/* our own small pieces */
+@layer components {
+  .sg-input {
+    @apply text-sans-md text-raise bg-default border-default w-full rounded-md border px-3 py-2 outline-none;
+    &:focus { @apply border-accent-secondary; }
+  }
+  .sg-label { @apply text-sans-md text-raise mb-1.5 block; }
+  .sg-help { @apply text-sans-sm text-secondary mt-1; }
+  .sg-card { @apply border-secondary bg-raise rounded-lg border p-4; }
+  /* logo colors from the brand files (ui/public/brand/): ink and accent per theme */
+  .sg-logo { color: #0b1316; }
+  .sg-logo-accent { fill: #0e9f6b; }
+  [data-theme='dark'] .sg-logo { color: #e7e8e8; }
+  [data-theme='dark'] .sg-logo-accent { fill: #48d597; }
+}

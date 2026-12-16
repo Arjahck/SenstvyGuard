@@ -1,0 +1,43 @@
+# LiteLLM with the SenstvyGuard guardrail + its Postgres (virtual keys carry the identity: key/team metadata sg_groups, sg_agent_id).
+# The decision service runs on the host (uv run src/gateway/cli.py serve decide).
+#
+# Images are pinned by digest (LiteLLM releases 1.82.7/1.82.8 and 1.107.0 were compromised; never auto-update).
+# Verify a new LiteLLM digest before changing it:
+#   cosign verify --certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \
+#     --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/berriai/litellm-database:v1.108.29
+#
+#   cp .env.example .env   # fill in the secrets
+#   docker compose up -d
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm-database:v1.108.29@sha256:ced90630e0f48aaf29c307cc87b48fc72f5e45153d47d35d9f84de78e6b4f646
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    ports: ["127.0.0.1:4000:4000"]
+    volumes:
+      - ./litellm_config.yaml:/app/config.yaml:ro
+      - ./senstvyguard_guardrail.py:/app/senstvyguard_guardrail.py:ro
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?set in .env}
+      DATABASE_URL: postgresql://litellm:${POSTGRES_PASSWORD:?set in .env}@db:5432/litellm
+      SG_DECIDE_URL: ${SG_DECIDE_URL:-http://host.docker.internal:8700}
+      SG_DECIDE_KEY: ${SG_DECIDE_KEY:?set in .env}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-unused-mock}
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY:-unused-mock}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: unless-stopped
+  db:
+    image: postgres:16.11-alpine@sha256:4327b9fd295502f326f44153a1045a7170ddbfffed1c3829798328556cfd09e2
+    environment:
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: litellm
+    volumes: [litellm_pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U litellm"]
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
+volumes:
+  litellm_pg:

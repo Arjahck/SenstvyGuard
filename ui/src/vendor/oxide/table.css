@@ -1,0 +1,261 @@
+/*
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, you can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * Copyright Oxide Computer Company
+ */
+
+/*
+The outer border is a frame pinned to the visible part of the scroller, so it
+stays closed at any scroll position. Edge cells keep 1px transparent borders
+under it so column widths are the same as when they drew the border.
+*/
+
+.ox-table-scroller {
+  --table-border-radius: var(--radius-lg);
+  /* not `auto`: always reserve the scrollbar's space so overflowing doesn't
+     change the table's height */
+  overflow-x: scroll;
+  /* not `contain`: a rubber-band would slide the table out from under the
+     frame and open a gap at the edge */
+  overscroll-behavior-x: none;
+  /* for the frame's 100cqw */
+  container-type: inline-size;
+  /* top corners only: rounding the bottom would clip the scrollbar */
+  clip-path: inset(0 round var(--table-border-radius) var(--table-border-radius) 0 0);
+
+  &.table-inline {
+    --table-border-radius: var(--radius);
+  }
+
+  &::-webkit-scrollbar {
+    height: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--content-quaternary);
+    border-radius: 8px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: var(--content-tertiary);
+  }
+}
+
+/* Chrome ignores the ::-webkit-scrollbar rules above if these are set, so
+   only apply them where those rules aren't supported (Firefox) */
+@supports not selector(::-webkit-scrollbar) {
+  .ox-table-scroller {
+    scrollbar-width: thin;
+    scrollbar-color: var(--content-quaternary) transparent;
+  }
+  /* Overlay scrollbars take no space and would sit against the table. Kept
+     small because classic scrollbars reserve their own space on top, and CSS
+     can't tell the two apart. */
+  .ox-table-grid {
+    padding-bottom: 4px;
+  }
+}
+
+.ox-table-grid {
+  display: grid;
+  width: fit-content;
+  min-width: 100%;
+}
+
+.ox-table-grid > * {
+  grid-area: 1 / 1;
+}
+
+.ox-table-frame {
+  position: sticky;
+  left: 0;
+  width: 100cqw;
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--table-border-radius);
+  pointer-events: none;
+  z-index: 20;
+}
+
+table.ox-table {
+  border-collapse: separate;
+  border-spacing: 0;
+
+  & th,
+  & td {
+    min-width: fit-content;
+    white-space: nowrap;
+    @apply text-default;
+  }
+
+  & thead tr:not(:first-child) th {
+    @apply border-t-0;
+  }
+
+  & :is(td, th):first-child {
+    border-left: 1px solid transparent;
+  }
+  /* not the actions header: its 1px right padding already makes it 41px */
+  & td:last-child,
+  & th:last-child:not(.action-col) {
+    border-right: 1px solid transparent;
+  }
+  & tbody tr:last-child td {
+    border-bottom: 1px solid transparent;
+  }
+
+  & tbody tr:last-child td > div {
+    border-bottom-width: 0px;
+  }
+
+  & tbody tr:last-child td:first-child {
+    border-bottom-left-radius: calc(var(--table-border-radius) - 1px);
+  }
+  & tbody tr:last-child td:last-child {
+    border-bottom-right-radius: calc(var(--table-border-radius) - 1px);
+  }
+
+  & td:not(.action-col) > div {
+    @apply pr-8;
+  }
+
+  & th:first-child,
+  & td:first-child {
+    @apply sticky left-0 z-10;
+  }
+  & td:first-child {
+    @apply bg-default;
+  }
+
+  & td:first-child > div,
+  & th:first-child > div {
+    @apply border-r;
+  }
+  & td:nth-child(2) > div,
+  & th:nth-child(2) > div {
+    @apply border-l-0;
+  }
+  /* cover the header's 1px right padding so the border lines up */
+  & th:first-child > div {
+    @apply w-[calc(100%+1px)];
+  }
+
+  & .action-col {
+    @apply sticky right-0 w-10;
+  }
+  & td.action-col {
+    @apply bg-default;
+  }
+  & .action-col > div {
+    @apply m-0 w-10 p-0;
+  }
+
+  & td.action-col:hover > div {
+    @apply bg-raise;
+  }
+}
+
+/*
+Edge shadows toggle with a transition where scroll-state queries are
+supported, and otherwise track the first and last 2rem of scroll.
+*/
+.ox-table-scroller {
+  --sticky-col-shadow: light-dark(oklch(0 0 0 / 0.075), oklch(0 0 0 / 0.3));
+  --edge-shadow-transition: 250ms ease-out;
+}
+
+.ox-table :is(td, th):first-child {
+  clip-path: inset(0 -40px 0 0);
+}
+.ox-table .action-col {
+  clip-path: inset(0 0 0 -40px);
+}
+
+/* Tables with no actions column get the same shadow at the right edge, cast
+   from a box just outside the frame so it matches exactly. */
+.ox-table-grid:not(:has(.action-col)) > .ox-table-frame {
+  /* clip, not hidden: hidden would make the frame a scroll container, and
+     the fallback's scroll(nearest) timeline would track it instead */
+  overflow: clip;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 100%;
+    width: 1rem;
+    top: -1rem;
+    bottom: -1rem;
+    box-shadow: -6px 0 8px -2px var(--sticky-col-shadow);
+    opacity: 0;
+  }
+}
+
+@supports (container-type: scroll-state) {
+  .ox-table-scroller {
+    container-type: inline-size scroll-state;
+  }
+
+  .ox-table :is(td, th):first-child,
+  .ox-table .action-col {
+    transition: box-shadow var(--edge-shadow-transition);
+  }
+  .ox-table-frame::after {
+    transition: opacity var(--edge-shadow-transition);
+  }
+
+  @container scroll-state(scrollable: left) {
+    .ox-table :is(td, th):first-child {
+      box-shadow: 6px 0 8px -2px var(--sticky-col-shadow);
+    }
+  }
+  @container scroll-state(scrollable: right) {
+    .ox-table .action-col {
+      box-shadow: -6px 0 8px -2px var(--sticky-col-shadow);
+    }
+    /* same selector as the base rule so it wins on specificity */
+    .ox-table-grid:not(:has(.action-col)) > .ox-table-frame::after {
+      opacity: 1;
+    }
+  }
+}
+
+/* without the animation-timeline guard, unsupporting browsers would hold the
+   end state on every table */
+@supports (animation-timeline: scroll()) and (not (container-type: scroll-state)) {
+  .ox-table :is(td, th):first-child {
+    animation: sticky-start-shadow linear both;
+    animation-timeline: scroll(nearest inline);
+    animation-range: 0 2rem;
+  }
+  .ox-table .action-col {
+    animation: sticky-end-shadow linear both;
+    animation-timeline: scroll(nearest inline);
+    animation-range: calc(100% - 2rem) 100%;
+  }
+  .ox-table-frame::after {
+    animation: table-end-fade linear both;
+    animation-timeline: scroll(nearest inline);
+    animation-range: calc(100% - 2rem) 100%;
+  }
+}
+
+@keyframes sticky-start-shadow {
+  to {
+    box-shadow: 6px 0 8px -2px var(--sticky-col-shadow);
+  }
+}
+@keyframes sticky-end-shadow {
+  from {
+    box-shadow: -6px 0 8px -2px var(--sticky-col-shadow);
+  }
+}
+@keyframes table-end-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

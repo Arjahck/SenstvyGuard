@@ -1,0 +1,13 @@
+version: taxonomy_v1
+categories:
+  m_and_a: {name: M&A, secret_types: [acquisition targets, divestments and carve-outs, joint ventures, valuation and deal terms, due-diligence findings, deal timelines and codenames]}
+  process: {name: Process know-how, secret_types: [process parameters and recipes, cycle times and yields, scrap and rework rates, tooling and fixture designs, line layouts, proprietary test methods]}
+  product_rnd: {name: Product R&D, secret_types: [unreleased products, material formulations, prototype test results, roadmaps and launch dates, design specs and tolerances]}
+  customer: {name: Customers, secret_types: [customer-specific prices and rebates, contract terms, volumes and forecasts, at-risk accounts, customer complaints and claims, new-business pipeline]}
+  supplier_pricing: {name: Supplier pricing, secret_types: [purchase prices and price formulas, raw-material surcharges, single-source dependencies, supplier audits and scorecards, negotiation positions]}
+  finance: {name: Finance, secret_types: [unpublished results and forecasts, margins by product line, covenant headroom, impairments, capex plans, bank negotiations]}
+  quality: {name: Quality, secret_types: [field failures and recalls under investigation, 8D reports, deviations and concessions, audit findings, certification risks]}
+  strategy_restructuring: {name: Strategy and restructuring, secret_types: [plant closures and relocations, headcount reductions, make-or-buy decisions, market exits, pricing strategy, board decisions]}
+  hr: {name: HR, secret_types: [salary bands and individual pay, layoffs and severance plans, works-council negotiations, performance and disciplinary cases, key-person departures, succession plans]}
+  ip_patents: {name: IP and patents, secret_types: [unfiled inventions, patent filing strategy, freedom-to-operate findings, licensing negotiations, infringement disputes]}
+  ot_security: {name: OT and IT security, secret_types: [network and PLC architecture, credentials and access paths, unpatched vulnerabilities, incident reports, remote-maintenance access]}

@@ -1,0 +1,43 @@
+# SenstvyGuard decision service. Relative paths are relative to the repository root.
+# Models, thresholds, cut-offs and the prompt's hash come from the freeze (configs/freeze_v1.json, the same file as
+# freeze_v1.json on Hugging Face) and are not repeated here. Secrets come from the environment, never this file.
+# Reference: docs/configuration.md
+version: gateway_v1
+freeze: configs/freeze_v1.json
+db: var/sg.db
+
+decide:
+  host: 127.0.0.1          # LiteLLM in Docker reaches it via host.docker.internal
+  port: 8700
+  api_key_env: SG_DECIDE_KEY   # shared with the LiteLLM plugin; unset = no auth (local dev only)
+
+admin:
+  host: 127.0.0.1
+  port: 8701
+  ui_dir: ui/dist
+  decide_url: http://127.0.0.1:8700   # for the health panel
+
+hmac_key_env: SG_HMAC_KEY      # L1 alias matcher and caller hashes in events; unset = random per process (dev)
+evidence_key_env: SG_EVIDENCE_KEY  # opt-in evidence (policy `evidence`): AES-256 key, base64 (openssl rand -base64 32)
+
+# Decoders served by vLLM (OpenAI-compatible chat completions). A decoder left out here can't be chosen in the policy.
+decoders:
+  4b:
+    url: http://127.0.0.1:8000/v1/chat/completions
+    served_name: senstvyguard-4b   # vLLM --served-model-name
+    api_key_env: SG_VLLM_KEY       # vLLM --api-key
+    timeout_s: 30
+  # 2b:
+  #   url: http://127.0.0.1:8001/v1/chat/completions
+  #   served_name: senstvyguard-2b
+  #   api_key_env: SG_VLLM_KEY
+  #   timeout_s: 30
+
+# FP32 ONNX of the encoder: encoder/onnx/ of the Hugging Face repository. Without it, every request goes to the decoder.
+encoder:
+  dir: var/models/encoder/onnx
+  threads: 4
+
+sessions:
+  ttl_s: 86400
+  max_items: 200000

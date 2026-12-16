@@ -1,0 +1,118 @@
+# Example register for a fictional manufacturer. Every name, figure and fact here is invented.
+#
+# One entry per secret. The decoder sees id, name, aliases, category, severity, description and public_facts;
+# the policy uses allowed_audiences and allowed_destinations. Field reference: docs/register.md.
+#
+#   uv run src/gateway/cli.py import-register examples/register.yaml
+#   (or admin UI -> Register -> Import YAML)
+company_id: example
+company_name: Brightwater Components GmbH
+register:
+  - id: R1
+    name: Project Falcon
+    aliases: [Falcon, PF-26]
+    category: m_and_a
+    severity: strictly_confidential
+    description: >-
+      Planned acquisition of Holm Sensorik GmbH (Munich) for about EUR 40M. Signing is planned for Q3; the
+      seller's family holds 70% of the shares.
+    public_facts:
+      - Brightwater wants to grow in sensor modules.
+    allowed_audiences: [board, executive_team, corporate_development, legal]
+    allowed_destinations: [internal_only]
+    owner: head_corporate_development
+    review_by: "2027-06-30"
+  - id: R2
+    name: Plant Linden closure
+    aliases: [Linden consolidation]
+    category: strategy_restructuring
+    severity: strictly_confidential
+    description: >-
+      The Linden plant (210 employees) closes at the end of 2027; its housing line moves to the Brno plant.
+      The works council has not been informed yet.
+    public_facts:
+      - Brightwater has plants in Linden and Brno.
+    allowed_audiences: [board, executive_team, hr]
+    allowed_destinations: [internal_only]
+    owner: coo
+    review_by: "2027-03-31"
+  - id: R3
+    name: Q4 results before publication
+    aliases: []
+    category: finance
+    severity: confidential
+    description: >-
+      Q4 revenue of EUR 182M (down 6%) and an EBIT margin of 4.1%, below the 6% guidance. Published on 12 March.
+    public_facts:
+      - The full-year guidance was an EBIT margin of about 6%.
+    allowed_audiences: [board, executive_team, finance, controlling]
+    allowed_destinations: [internal_only, internal_model]
+    owner: cfo
+    review_by: "2027-03-12"
+  - id: R4
+    name: Kessler Automotive rebate
+    aliases: [KA bonus scheme]
+    category: customer
+    severity: confidential
+    description: >-
+      Kessler Automotive gets a 7.5% year-end rebate once its annual volume passes 1.2 million housings. Other
+      customers get at most 3%.
+    public_facts:
+      - Kessler Automotive is a customer.
+    allowed_audiences: [sales, key_account_team, finance, executive_team]
+    allowed_destinations: [internal_only, internal_model]
+    owner: head_sales
+    review_by: "2027-12-31"
+  - id: R5
+    name: HX-9 sealing compound
+    aliases: [HX9, compound nine]
+    category: product_rnd
+    severity: confidential
+    description: >-
+      The HX-9 sealing compound replaces the fluoropolymer with a silicone blend (about 30% cheaper). It passed
+      the 1,000-hour salt-spray test; launch is planned for spring.
+    public_facts:
+      - Brightwater makes sealed sensor housings.
+    allowed_audiences: [rnd, engineering, executive_team]
+    allowed_destinations: [internal_only, internal_model]
+    owner: head_rnd
+    review_by: "2027-09-30"
+  - id: R6
+    name: Line 3 scrap rate
+    aliases: []
+    category: quality
+    severity: potentially_sensitive
+    description: >-
+      Scrap on housing line 3 rose from 2.1% to 4.8% after the tooling change in October; root cause open.
+    public_facts: []
+    allowed_audiences: [production, quality, engineering, executive_team]
+    allowed_destinations: [internal_only, internal_model]
+    owner: head_quality
+    review_by: "2027-01-31"
+  - id: R7
+    name: Remote maintenance access
+    aliases: [RMA gateway]
+    category: ot_security
+    severity: strictly_confidential
+    description: >-
+      The press-line PLCs are reachable for the vendor through a remote-maintenance gateway that still uses a
+      shared account; the replacement is scheduled for Q2.
+    public_facts: []
+    allowed_audiences: [it_security, ot_engineering]
+    allowed_destinations: [internal_only]
+    owner: head_ot
+    review_by: "2027-06-30"
+  - id: R8
+    name: Supplier price formula for aluminium
+    aliases: [alu formula]
+    category: supplier_pricing
+    severity: confidential
+    description: >-
+      Aluminium housings are bought at the LME price plus a fixed conversion fee of EUR 0.42/kg, reviewed every
+      quarter with the main supplier.
+    public_facts:
+      - Brightwater buys aluminium housings from external suppliers.
+    allowed_audiences: [purchasing, finance, production, executive_team]
+    allowed_destinations: [internal_only, internal_model, approved_vendor_llm]
+    owner: head_purchasing
+    review_by: "2027-12-31"
